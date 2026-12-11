@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            margin: 0;
+            padding: 16px;
+        }
+        h1 { font-size: 20px; margin-bottom: 16px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .card {
+            background: var(--tg-theme-secondary-bg-color, #f4f4f5);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+        .price { font-size: 13px; color: var(--tg-theme-hint-color, #707579); margin-bottom: 8px; }
+        .controls { display: flex; align-items: center; justify-content: space-between; }
+        button {
+            background: var(--tg-theme-button-color, #3390ec);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .qty-box { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .qty-btn { width: 32px; padding: 6px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Каталог товаров</h1>
+    <div class="grid" id="catalog"></div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Раскрываем приложение на весь экран
+
+        // Список товаров (можно заменить на загрузку из JSON или Google Таблиц)
+        const products = [
+            { id: 1, name: "Беспроводные наушники", price: 85, img: "https://placeholder.com" },
+            { id: 2, name: "Смарт-часы Pro", price: 120, img: "https://placeholder.com" },
+            { id: 3, name: "Повербанк 10000 мАч", price: 45, img: "https://placeholder.com" },
+            { id: 4, name: "Кабель USB-C 2м", price: 15, img: "https://placeholder.com" }
+        ];
+
+        const cart = {};
+        const catalogEl = document.getElementById('catalog');
+
+        function renderCatalog() {
+            catalogEl.innerHTML = '';
+            products.forEach(item => {
+                const qty = cart[item.id] || 0;
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div>
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="title">${item.name}</div>
+                        <div class="price">${item.price} р.</div>
+                    </div>
+                    <div class="controls">
+                        ${qty === 0 
+                            ? `<button onclick="updateCart(${item.id}, 1)">В корзину</button>`
+                            : `<div class="qty-box">
+                                <button class="qty-btn" onclick="updateCart(${item.id}, -1)">-</button>
+                                <span>${qty}</span>
+                                <button class="qty-btn" onclick="updateCart(${item.id}, 1)">+</button>
+                               </div>`
+                        }
+                    </div>
+                `;
+                catalogEl.appendChild(card);
+            });
+            updateMainButton();
+        }
+
+        function updateCart(id, delta) {
+            cart[id] = (cart[id] || 0) + delta;
+            if (cart[id] <= 0) delete cart[id];
+            renderCatalog();
+        }
+
+        function updateMainButton() {
+            let total = 0;
+            for (const [id, qty] of Object.entries(cart)) {
+                const product = products.find(p => p.id == id);
+                total += product.price * qty;
+            }
+
+            if (total > 0) {
+                tg.MainButton.setText(`Оформить заказ (${total} р.)`);
+                tg.MainButton.show();
+            } else {
+                tg.MainButton.hide();
+            }
+        }
+
+        // Отправка данных обратно в бота при нажатии на главную кнопку Telegram
+        Telegram.WebApp.onEvent('mainButtonClicked', function() {
+            const orderItems = Object.entries(cart).map(([id, qty]) => {
+                const product = products.find(p => p.id == id);
+                return { name: product.name, price: product.price, qty: qty };
+            });
+
+            const total = orderItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+            
+            // Передаем JSON-строку в бота
+            tg.sendData(JSON.stringify({ items: orderItems, total: total }));
+        });
+
+        renderCatalog();
+    </script>
+</body>
+</html>
