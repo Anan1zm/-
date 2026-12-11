@@ -1,3 +1,6 @@
+Готово — все цены и итоговые суммы теперь отображаются в **BYN**. Вот полный обновлённый файл:
+
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,15 +10,15 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root{
-    --bg:#0a0a10;
-    --card:#16161f;
-    --card-2:#1c1c29;
-    --border:#28283c;
-    --text:#e9e9f4;
-    --muted:#8b8ba7;
-    --accent:#a855f7;
-    --accent-2:#22d3ee;
-    --price:#4ade80;
+    --bg:#000000;
+    --card:#111111;
+    --card-2:#181818;
+    --border:#2a2a2a;
+    --text:#ffffff;
+    --muted:#a0a0a0;
+    --accent:#facc15;
+    --accent-2:#fde047;
+    --price:#facc15;
     --radius:16px;
     --sb:0px;
     --st:0px;
@@ -26,8 +29,8 @@
   body{
     font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, sans-serif;
     background:
-      radial-gradient(700px 380px at 10% -6%, rgba(168,85,247,.22), transparent 62%),
-      radial-gradient(620px 380px at 96% 0%, rgba(34,211,238,.13), transparent 62%),
+      radial-gradient(700px 380px at 10% -6%, rgba(250,204,21,.16), transparent 62%),
+      radial-gradient(620px 380px at 96% 0%, rgba(253,224,71,.10), transparent 62%),
       var(--bg);
     color:var(--text);
     -webkit-font-smoothing:antialiased;
@@ -35,13 +38,12 @@
     padding-bottom:calc(30px + var(--sb));
   }
 
-  /* ---------- TOPBAR ---------- */
   .topbar{
     position:sticky;
     top:0;
     z-index:60;
     padding:calc(10px + var(--st)) 14px 10px;
-    background:rgba(10,10,16,.9);
+    background:rgba(0,0,0,.9);
     backdrop-filter:blur(18px);
     -webkit-backdrop-filter:blur(18px);
     border-bottom:1px solid var(--border);
@@ -52,32 +54,32 @@
   }
   .mini-logo{
     font-size:22px;font-weight:900;letter-spacing:-1px;line-height:1;
-    background:linear-gradient(100deg,#fff 10%, var(--accent) 48%, var(--accent-2) 92%);
+    background:linear-gradient(100deg,#ffffff 10%, var(--accent) 60%, var(--accent-2) 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .mini-logo .dot{-webkit-text-fill-color:var(--accent-2)}
+  .mini-logo .dot{-webkit-text-fill-color:var(--accent)}
 
   .cart-pill{
     display:none;align-items:center;gap:7px;
     padding:7px 14px;border-radius:999px;
-    border:1px solid rgba(168,85,247,.5);
-    background:rgba(168,85,247,.16);
+    border:1px solid rgba(250,204,21,.55);
+    background:rgba(250,204,21,.12);
     color:#fff;font-family:inherit;font-size:13px;font-weight:700;
     cursor:pointer;transition:.15s;
   }
   .cart-pill.show{display:flex}
   .cart-pill:active{transform:scale(.94)}
-  .cart-pill b{color:var(--accent-2)}
+  .cart-pill b{color:var(--accent)}
 
   .search-wrap{position:relative;margin-bottom:10px}
   .search-wrap input{
     width:100%;padding:12px 16px 12px 42px;
     border-radius:13px;border:1px solid var(--border);
-    background:rgba(255,255,255,.045);color:var(--text);
+    background:rgba(255,255,255,.04);color:var(--text);
     font-family:inherit;font-size:15px;outline:none;transition:.2s;
   }
-  .search-wrap input::placeholder{color:#6a6a86}
-  .search-wrap input:focus{border-color:var(--accent);background:rgba(168,85,247,.07)}
+  .search-wrap input::placeholder{color:#6a6a6a}
+  .search-wrap input:focus{border-color:var(--accent);background:rgba(250,204,21,.06)}
   .search-wrap::before{
     content:'🔍';position:absolute;left:15px;top:50%;
     transform:translateY(-50%);font-size:14px;opacity:.55;pointer-events:none;
@@ -94,25 +96,25 @@
     display:flex;align-items:center;gap:6px;
   }
   .tab.active{
-    background:linear-gradient(100deg, var(--accent), var(--accent-2));
-    border-color:transparent;color:#0a0a10;
-    box-shadow:0 4px 18px rgba(168,85,247,.4);
+    background:var(--accent);
+    border-color:var(--accent);color:#000000;
+    box-shadow:0 4px 18px rgba(250,204,21,.35);
   }
   .tab .cnt{font-size:10.5px;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.09)}
-  .tab.active .cnt{background:rgba(0,0,0,.2)}
+  .tab.active .cnt{background:rgba(0,0,0,.18)}
 
-  /* ---------- MAIN ---------- */
   main{padding:14px 14px 10px}
 
   .section{margin-bottom:32px}
   .section-title{
     font-size:19px;font-weight:800;letter-spacing:-.3px;
     margin-bottom:14px;display:flex;align-items:center;gap:10px;
+    color:#ffffff;
   }
   .section-title::before{
     content:'';width:4px;height:20px;border-radius:4px;
-    background:linear-gradient(180deg, var(--accent), var(--accent-2));
-    box-shadow:0 0 14px rgba(168,85,247,.7);
+    background:var(--accent);
+    box-shadow:0 0 14px rgba(250,204,21,.8);
   }
   .section-title .count{
     font-size:11.5px;font-weight:700;color:var(--muted);
@@ -120,14 +122,13 @@
     padding:2px 9px;border-radius:999px;
   }
   .sub-title{
-    font-size:12.5px;font-weight:800;color:var(--accent-2);
+    font-size:12.5px;font-weight:800;color:var(--accent);
     text-transform:uppercase;letter-spacing:.14em;
-    margin:4px 0 12px;opacity:.9;
+    margin:4px 0 12px;opacity:.95;
   }
 
   .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:22px}
 
-  /* ---------- CARD ---------- */
   .card{
     position:relative;
     background:linear-gradient(160deg, var(--card-2), var(--card));
@@ -140,11 +141,12 @@
     display:flex;align-items:flex-start;justify-content:space-between;
     gap:12px;
   }
-  .card h3{font-size:15px;font-weight:800;line-height:1.28;letter-spacing:-.2px;color:#fff}
+  .card h3{font-size:15px;font-weight:800;line-height:1.28;letter-spacing:-.2px;color:#ffffff}
   .price{
-    flex:0 0 auto;font-size:14px;font-weight:800;color:var(--price);
-    background:rgba(74,222,128,.10);border:1px solid rgba(74,222,128,.28);
-    padding:4px 10px;border-radius:9px;white-space:nowrap;
+    flex:0 0 auto;font-size:14px;font-weight:900;color:#000000;
+    background:var(--accent);
+    padding:4px 11px;border-radius:9px;white-space:nowrap;
+    box-shadow:0 0 16px -4px rgba(250,204,21,.7);
   }
   .spec{margin-top:6px;font-size:12px;color:var(--muted)}
 
@@ -166,19 +168,19 @@
     font-family:inherit;font-size:11.5px;padding:6px 11px;
     border-radius:8px;background:rgba(255,255,255,.05);
     border:1px solid rgba(255,255,255,.08);
-    color:#c6c6dd;cursor:pointer;transition:.15s;
+    color:#d4d4d4;cursor:pointer;transition:.15s;
     display:flex;align-items:center;gap:5px;
   }
   .flavor:active{transform:scale(.95)}
   .flavor.in-cart{
-    background:rgba(168,85,247,.20);
-    border-color:rgba(168,85,247,.7);
-    color:#fff;
+    background:rgba(250,204,21,.16);
+    border-color:rgba(250,204,21,.75);
+    color:#ffffff;
   }
   .flavor .qty-badge{
     display:inline-flex;align-items:center;justify-content:center;
     min-width:16px;height:16px;padding:0 4px;border-radius:8px;
-    background:var(--accent);color:#0a0a10;
+    background:var(--accent);color:#000000;
     font-size:10px;font-weight:900;line-height:1;
   }
 
@@ -188,7 +190,7 @@
   }
   .more{
     background:none;border:none;font-family:inherit;
-    color:var(--accent-2);font-size:12px;font-weight:700;
+    color:var(--accent);font-size:12px;font-weight:700;
     cursor:pointer;padding:4px 0;
   }
   .more:active{opacity:.6}
@@ -201,23 +203,21 @@
     position:absolute;top:0;right:0;
     font-size:10px;font-weight:900;letter-spacing:.14em;
     padding:5px 12px;border-bottom-left-radius:12px;
-    background:linear-gradient(100deg,#f43f5e,#f59e0b);
-    color:#0a0a10;text-transform:uppercase;
+    background:var(--accent);
+    color:#000000;text-transform:uppercase;
   }
 
-  /* ---------- EMPTY ---------- */
   .empty{
     text-align:center;padding:60px 20px;color:var(--muted);font-size:15px;
   }
   .empty span{display:block;font-size:40px;margin-bottom:14px;opacity:.5}
 
-  /* ---------- TOAST ---------- */
   .toast{
     position:fixed;left:50%;
     bottom:calc(24px + var(--sb));
     transform:translate(-50%, 24px);
-    background:#1e1e2e;border:1px solid rgba(168,85,247,.55);
-    color:#fff;font-size:13px;font-weight:600;
+    background:#111111;border:1px solid rgba(250,204,21,.6);
+    color:#ffffff;font-size:13px;font-weight:600;
     padding:11px 18px;border-radius:12px;z-index:200;
     opacity:0;pointer-events:none;transition:.25s;
     max-width:88vw;text-align:center;
@@ -225,9 +225,8 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
-  /* ---------- CART SHEET ---------- */
   .backdrop{
-    position:fixed;inset:0;background:rgba(0,0,0,.6);
+    position:fixed;inset:0;background:rgba(0,0,0,.7);
     backdrop-filter:blur(3px);opacity:0;pointer-events:none;
     transition:.25s;z-index:90;
   }
@@ -236,27 +235,27 @@
   .sheet{
     position:fixed;left:0;right:0;bottom:0;z-index:100;
     background:linear-gradient(180deg, var(--card-2), var(--card));
-    border-top:1px solid rgba(168,85,247,.32);
+    border-top:1px solid rgba(250,204,21,.35);
     border-radius:24px 24px 0 0;
     transform:translateY(102%);
     transition:transform .3s cubic-bezier(.32,.72,0,1);
     max-height:82vh;display:flex;flex-direction:column;
     padding-bottom:calc(14px + var(--sb));
-    box-shadow:0 -20px 60px -20px rgba(168,85,247,.45);
+    box-shadow:0 -20px 60px -20px rgba(250,204,21,.25);
   }
   .sheet.show{transform:translateY(0)}
   .sheet-handle{
     width:42px;height:4px;border-radius:99px;
-    background:#3a3a55;margin:10px auto 4px;flex:0 0 auto;
+    background:#3a3a3a;margin:10px auto 4px;flex:0 0 auto;
   }
   .sheet-head{
     display:flex;align-items:center;justify-content:space-between;
     padding:8px 18px 12px;flex:0 0 auto;
   }
-  .sheet-head h3{font-size:18px;font-weight:800;letter-spacing:-.3px}
+  .sheet-head h3{font-size:18px;font-weight:800;letter-spacing:-.3px;color:#ffffff}
   .sheet-head button{
     background:none;border:none;font-family:inherit;
-    color:#f87171;font-size:13px;font-weight:700;
+    color:var(--accent);font-size:13px;font-weight:700;
     cursor:pointer;padding:4px;
   }
   .sheet-body{
@@ -270,8 +269,8 @@
   }
   .cart-line:last-child{border-bottom:none}
   .cl-main{flex:1 1 auto;min-width:0}
-  .cl-title{font-size:13.5px;font-weight:700;line-height:1.3;color:#fff}
-  .cl-flavor{font-size:12px;color:var(--accent-2);margin-top:3px}
+  .cl-title{font-size:13.5px;font-weight:700;line-height:1.3;color:#ffffff}
+  .cl-flavor{font-size:12px;color:var(--accent);margin-top:3px}
   .cl-price{font-size:12px;color:var(--muted);margin-top:4px}
   .qty{
     flex:0 0 auto;display:flex;align-items:center;gap:2px;
@@ -280,11 +279,11 @@
   }
   .qty button{
     width:28px;height:28px;border:none;background:none;
-    color:#fff;font-size:17px;font-weight:700;cursor:pointer;
+    color:var(--accent);font-size:17px;font-weight:700;cursor:pointer;
     border-radius:8px;font-family:inherit;
   }
-  .qty button:active{background:rgba(255,255,255,.1)}
-  .qty span{min-width:20px;text-align:center;font-size:13.5px;font-weight:800}
+  .qty button:active{background:rgba(250,204,21,.12)}
+  .qty span{min-width:20px;text-align:center;font-size:13.5px;font-weight:800;color:#ffffff}
 
   .sheet-foot{
     flex:0 0 auto;padding:12px 18px 4px;
@@ -294,13 +293,13 @@
     display:flex;justify-content:space-between;align-items:baseline;
     font-size:14px;color:var(--muted);margin-bottom:12px;
   }
-  .total b{font-size:20px;color:var(--price);font-weight:900}
+  .total b{font-size:20px;color:var(--accent);font-weight:900}
   .btn-primary{
     width:100%;padding:15px;border:none;border-radius:14px;
-    background:linear-gradient(100deg, var(--accent), var(--accent-2));
-    color:#0a0a10;font-family:inherit;font-size:15px;font-weight:900;
+    background:var(--accent);
+    color:#000000;font-family:inherit;font-size:15px;font-weight:900;
     letter-spacing:-.2px;cursor:pointer;transition:.15s;
-    box-shadow:0 10px 28px -12px rgba(168,85,247,.95);
+    box-shadow:0 10px 28px -12px rgba(250,204,21,.9);
   }
   .btn-primary:active{transform:scale(.975)}
   .btn-ghost{
@@ -320,7 +319,7 @@
 <header class="topbar">
   <div class="brand-row">
     <div class="mini-logo">ПОПЫХТИМ<span class="dot">.</span></div>
-    <button class="cart-pill" id="cartPill">🛒 <b id="cartCount">0</b> · <span id="cartSum">0 ₽</span></button>
+    <button class="cart-pill" id="cartPill">🛒 <b id="cartCount">0</b> · <span id="cartSum">0 BYN</span></button>
   </div>
   <div class="search-wrap">
     <input id="search" type="text" placeholder="Поиск: бренд или вкус..." autocomplete="off">
@@ -341,7 +340,7 @@
   </div>
   <div class="sheet-body" id="sheetBody"></div>
   <div class="sheet-foot">
-    <div class="total">Итого <b id="sheetTotal">0 ₽</b></div>
+    <div class="total">Итого <b id="sheetTotal">0 BYN</b></div>
     <button class="btn-primary" id="orderBtn">Оформить заказ</button>
     <button class="btn-ghost" id="closeSheet">Продолжить покупки</button>
   </div>
@@ -354,8 +353,8 @@ if (tg){
   try{tg.ready();}catch(e){}
   try{tg.expand();}catch(e){}
   try{tg.disableVerticalSwipes();}catch(e){}
-  try{tg.setHeaderColor('#0a0a10');}catch(e){}
-  try{tg.setBackgroundColor('#0a0a10');}catch(e){}
+  try{tg.setHeaderColor('#000000');}catch(e){}
+  try{tg.setBackgroundColor('#000000');}catch(e){}
 
   function applyInsets(){
     const root = document.documentElement;
@@ -386,89 +385,89 @@ const CAT_NAMES = {
 
 const DATA = [
   /* ---------- ЖИДКОСТИ ---------- */
-  {cat:'liquid', brand:'BJORN HEAD SHOT', spec:'100 мг · 30 мл', price:'18 ₽', flavors:['Ананас кокос','Дыня клюква','Груша брусника','Гранат яблоко','Гранат мандарин','Банан с кислинкой','Киви алоэ','Абрикос лимонад','Брусника яблоко']},
-  {cat:'liquid', brand:'ZLOY LONG BJORN', spec:'80 мг · 30 мл', price:'17 ₽', flavors:['Клубника банан','Персик абрикос','Киви яблоко','Фруктовый мармелад','Мандарин персик']},
-  {cat:'liquid', brand:'ПОШЛАЯ РАБЫНЯ', spec:'80 мг · 30 мл', price:'12 ₽', badge:'Акция', flavors:['Вишневый лимонад','Мульти фрукт','Цитрусовый микс','Ананасовый сок','Кока кола с ванилью','Манго маракуйя','Виноград смородина','Арбуз дыня','Клубника банан','Энергетик','Апельсин виноград','Клюквенный морс','Лесные ягоды','Ягодная содовая','Спелая малина']},
-  {cat:'liquid', brand:'BJORN СОН ПРИЗРАКА', spec:'80 мг · 30 мл', price:'17 ₽', flavors:['Абрикосовый компот','Маракуйя манго','Киви маракуйя гуава','Яблоко грейпфрут','Банан груша','Харибо маршмеллоу','Ментос кислая груша','Маракуйя апельсин гуава','Цитрусовый лимонад','Ледяная клубника личи','Фанта ягоды','Мандарин киви']},
-  {cat:'liquid', brand:'SWEET ЗОМБИ', spec:'50 мг · 30 мл', price:'18 ₽', flavors:['Апельсин клубника','Яблоко малина','Морозная вишня','Кислые малина лайм','Персик манго','Мандарин персик','Малиновый энергетик','Клубничный мохито','Фруктовый чупа чупс','Черника ежевика']},
-  {cat:'liquid', brand:'РИК И МОРТИ RUSSIA', spec:'70 мг · 30 мл', price:'17 ₽', flavors:['BAD ACD Лимонные леденцы','BAD ACD Тропический манго','BAD ACD Черника лимон','BAD ACD Чёрная смородина','BAD ACD Зелёный чай лемонграсс','BAD ACD Черничная фанта','BAD ACD Мармеладные червячки голубика малина','BAD ACD Вишневая бомба','BAD ACD Мармеладные ягоды','BAD ACD Спрайт арбуз лайм','Дыня персик','Компот из клюквы и смородины','Арбузная жвачка','Земляничный мохито','Тропический баблгам']},
-  {cat:'liquid', brand:'ANIMA LOVE', spec:'60 мг · 30 мл', price:'18 ₽', flavors:['Мохито с клубникой','Энергетик малина','Клубника банан','Клубника киви','Энергетик ягоды','Смородиновый лимонад','Морозные лесные ягоды','Морозный редбулл','Кислый скитлс','Малиновый лимонад','Черника ежевика','Черника гранат','Сочный персик','Ледяной виноград','Кислые ягодные червячки','Морс из диких ягод','Вишневый сок','Смородина вишня черника']},
-  {cat:'liquid', brand:'ЗЛОЙ BJORN', spec:'60 мг · 30 мл', price:'16 ₽', flavors:['Кислая малина','Яблоко персик','Жвачка арбуз дыня','Мохито','Виноград алоэ','Энергетик монстр','Смородина малина яблоко','Клюква арбуз','Грейпфрут с черешней']},
-  {cat:'liquid', brand:'HOTSPOT', spec:'50 / 60 мг · 30 мл', price:'15 ₽', flavors:['Киви помело','Свежая перечная мята','Киви банан','Маракуйя','Ананас кокос','Зеленое яблоко','Манго персик','DOT Малина смородина','FUEL лимон, маракуйя, лемонграсс','FUEL Грейпфрут малина виноград','FUEL Ананас лайм земляника','FUEL клюква киви','FUEL Зефир кокос чёрная смородина']},
-  {cat:'liquid', brand:'PODONKI EXTRA HARD', spec:'60 мг · 30 мл', price:'16 ₽', flavors:['Яблоко виноград','Розовый лимонад','Ананас лимон','Арбуз мята','Энергетик с лесными ягодами','Шория','Банан малина','Энергетик киви яблоко','Ананас','Цитрусовый микс','Киви малина виноград','Клубничный мохито']},
-  {cat:'liquid', brand:'РИК И МОРТИ НА ЗАМЕРЗОНЕ', spec:'50 мг · 30 мл', price:'16 ₽', flavors:['Дыня персик','Ягодная жвачка','Клюква земляника','Барбарисовый лимонад','Чёрная смородина лимонад','Двойной манго','Гуава ананас','Ягодный пунш','Лимонад виноград вишня','Розовый лимонад']},
-  {cat:'liquid', brand:'TOXIC', spec:'50 мг · 30 мл', price:'15 ₽', flavors:['Зеленое манго','Малина кислая','Сочная дыня','Виноград черника','Сладкая мята']},
-  {cat:'liquid', brand:'FAFF', spec:'50 мг · 30 мл', price:'15 ₽', flavors:['Хвойный лимонад с клюквой','Дыня с киви','Содовая с грушей','Карамельный кофе','Лимонад с арбузом лимоном и ананасом']},
-  {cat:'liquid', brand:'CATSWILL', spec:'50 мг · 30 мл', price:'17 ₽', flavors:['Мятная жвачка','Желатинки манго персик арбуз','Ледяной розовый грейпфрут','Табак арбуз Айс','Табак ментол Айс','Мамба кислое яблоко киви','Лимонад ежевика сироп','Морозные лесные ягоды','Ледяная клубника лимон','Апельсин персик шипучка лёд','Табак яблоко Айс','Табак жвачка Айс']},
-  {cat:'liquid', brand:'ELFLIQ', spec:'50 мг · 30 мл', price:'23 ₽', flavors:['Яблоко груша','Кислое яблоко','Розовый лимонад','Розовый грейпфрут','Энергетик','Клубника малина вишня лёд']},
-  {cat:'liquid', brand:'CHAPPMAN', spec:'50 мг · 30 мл', price:'16 ₽', flavors:['Ванильный табак','Табак с ментолом и ягодами','Яблочный табак','Вишневый табак','Цитрусовый табак','Мятный табак']},
-  {cat:'liquid', brand:'N-SHOT', spec:'45 мг · 30 мл', price:'20 ₽', flavors:['Черничный лимонад','Клубнично арбузная жвачка','Ананас с красным апельсином','Лимонад манго','Мятная черника','Клубника ананас кокос','Малиновый лимонад','Зеленое яблоко виноград малина','Кислая клюква с зеленым яблоком','Три ягоды']},
-  {cat:'liquid', brand:'LOST MARY', spec:'45 мг · 30 мл', price:'23 ₽', flavors:['Клюквенный лимонад','Яблоко киви','Яблочный лимонад','Лимон апельсин','Кислое яблоко']},
-  {cat:'liquid', brand:'DUALL', spec:'45 мг · 30 мл', price:'16 ₽', flavors:['Садовые ягоды','Ледяная малина','Морозный спрайт','Малиновый йогурт','Ледяной арбуз с дыней','Кислые дикие ягоды','Ледяная клубника с личи','Яблоко виноград','Энергетик виноград']},
-  {cat:'liquid', brand:'PODONKI PODGON', spec:'45 мг · 30 мл', price:'15 ₽', flavors:['Классический бабл гам','Апельсин мята','Лимон мята','Зелёный манго','Сочная дыня','Яблоко вишня','Жвачка черника мята','Ананасовая газировка']},
-  {cat:'liquid', brand:'ELFLIQ ICE KING', spec:'30 мг · 30 мл', price:'23 ₽', flavors:['Банановый торт','Мороженое','Манго персик','Черника']},
-  {cat:'liquid', brand:'PIXEL CLASSIC', spec:'20 мг · 30 мл', price:'16 ₽', flavors:['Сладкий манго','Лимонно вишневый леденец','Кокос малина','Крымский виноград','Розовый пляж','Чёрная смородина','Фанта','Мятная жвачка','Энергетик','Текила']},
-  {cat:'liquid', brand:'PIXEL ICE', spec:'20 мг · 30 мл', price:'16 ₽', flavors:['Ледяное киви','Брусника клюква','Спелая дыня','Виноград смородина','Апельсин клюква','Двойное яблоко','Персиковый лимонад','Манго ананас']},
-  {cat:'liquid', brand:'BJORN СОН ПРИЗРАКА', spec:'20 мг · 30 мл', price:'17 ₽', flavors:['Кислый киви лимон','Лесные ягоды','Ледяная клубника личи','Вишневая кола со льдом','Энергетик','Черника малина вишня','Киви маракуйя гуава','Личи со льдом','Манго со льдом','Черника грейпфрут']},
-  {cat:'liquid', brand:'OGGO ICID · SOUR · MAX · REELS', spec:'20 мг · 30 мл', price:'17 ₽', flavors:['Энергетик с арбузом','Кислые грейпфрут арбуз','Вишневый мармелад','Клюквенная содовая','Сладкий манго','Кислое киви','Клубнично арбузный фреш','Кислый энергетик с малиной','Киви маракуйя гуава','Кислая вишня грейпфрут','Виноградная содовая']},
-  {cat:'liquid', brand:'BJORN JOKER', spec:'20 мг · 30 мл', price:'17 ₽', flavors:['Энергетик','Гуава ананас','Персик со льдом','Вишня клюква','Вишня кола','Персик ананас кокос','Кола со льдом','Манго маракуйя','Апельсин маракуйя']},
-  {cat:'liquid', brand:'ЗЛОЙ', spec:'20 мг · 30 мл', price:'16 ₽', flavors:['Виноград гранат','Зеленое яблоко лайм','Лимонные конфеты','Черника личи','Киви клубника','Грейпфрут клубника','Арбуз малина','Манго маракуйя','Ананасовые мишки маракуйя']},
-  {cat:'liquid', brand:'РИК И МОРТИ НА ЗАМЕРЗОНЕ', spec:'20 мг · 30 мл', price:'16 ₽', flavors:['Спрайт','Персик кактус','Ягодный энергетик','Кислая черника арбуз','Кислая клюква лайм']},
-  {cat:'liquid', brand:'PODONKI BLOOD', spec:'20 мг · 30 мл', price:'15 ₽', flavors:['Сочная малина','Скитлс','Брусничный морс','Классический бабл гам','Клубника ежевика','Чёрный виноград','Тропический микс','Кислые вишневые червячки','Виноград черника']},
+  {cat:'liquid', brand:'BJORN HEAD SHOT', spec:'100 мг · 30 мл', price:'18 BYN', flavors:['Ананас кокос','Дыня клюква','Груша брусника','Гранат яблоко','Гранат мандарин','Банан с кислинкой','Киви алоэ','Абрикос лимонад','Брусника яблоко']},
+  {cat:'liquid', brand:'ZLOY LONG BJORN', spec:'80 мг · 30 мл', price:'17 BYN', flavors:['Клубника банан','Персик абрикос','Киви яблоко','Фруктовый мармелад','Мандарин персик']},
+  {cat:'liquid', brand:'ПОШЛАЯ РАБЫНЯ', spec:'80 мг · 30 мл', price:'12 BYN', badge:'Акция', flavors:['Вишневый лимонад','Мульти фрукт','Цитрусовый микс','Ананасовый сок','Кока кола с ванилью','Манго маракуйя','Виноград смородина','Арбуз дыня','Клубника банан','Энергетик','Апельсин виноград','Клюквенный морс','Лесные ягоды','Ягодная содовая','Спелая малина']},
+  {cat:'liquid', brand:'BJORN СОН ПРИЗРАКА', spec:'80 мг · 30 мл', price:'17 BYN', flavors:['Абрикосовый компот','Маракуйя манго','Киви маракуйя гуава','Яблоко грейпфрут','Банан груша','Харибо маршмеллоу','Ментос кислая груша','Маракуйя апельсин гуава','Цитрусовый лимонад','Ледяная клубника личи','Фанта ягоды','Мандарин киви']},
+  {cat:'liquid', brand:'SWEET ЗОМБИ', spec:'50 мг · 30 мл', price:'18 BYN', flavors:['Апельсин клубника','Яблоко малина','Морозная вишня','Кислые малина лайм','Персик манго','Мандарин персик','Малиновый энергетик','Клубничный мохито','Фруктовый чупа чупс','Черника ежевика']},
+  {cat:'liquid', brand:'РИК И МОРТИ RUSSIA', spec:'70 мг · 30 мл', price:'17 BYN', flavors:['BAD ACD Лимонные леденцы','BAD ACD Тропический манго','BAD ACD Черника лимон','BAD ACD Чёрная смородина','BAD ACD Зелёный чай лемонграсс','BAD ACD Черничная фанта','BAD ACD Мармеладные червячки голубика малина','BAD ACD Вишневая бомба','BAD ACD Мармеладные ягоды','BAD ACD Спрайт арбуз лайм','Дыня персик','Компот из клюквы и смородины','Арбузная жвачка','Земляничный мохито','Тропический баблгам']},
+  {cat:'liquid', brand:'ANIMA LOVE', spec:'60 мг · 30 мл', price:'18 BYN', flavors:['Мохито с клубникой','Энергетик малина','Клубника банан','Клубника киви','Энергетик ягоды','Смородиновый лимонад','Морозные лесные ягоды','Морозный редбулл','Кислый скитлс','Малиновый лимонад','Черника ежевика','Черника гранат','Сочный персик','Ледяной виноград','Кислые ягодные червячки','Морс из диких ягод','Вишневый сок','Смородина вишня черника']},
+  {cat:'liquid', brand:'ЗЛОЙ BJORN', spec:'60 мг · 30 мл', price:'16 BYN', flavors:['Кислая малина','Яблоко персик','Жвачка арбуз дыня','Мохито','Виноград алоэ','Энергетик монстр','Смородина малина яблоко','Клюква арбуз','Грейпфрут с черешней']},
+  {cat:'liquid', brand:'HOTSPOT', spec:'50 / 60 мг · 30 мл', price:'15 BYN', flavors:['Киви помело','Свежая перечная мята','Киви банан','Маракуйя','Ананас кокос','Зеленое яблоко','Манго персик','DOT Малина смородина','FUEL лимон, маракуйя, лемонграсс','FUEL Грейпфрут малина виноград','FUEL Ананас лайм земляника','FUEL клюква киви','FUEL Зефир кокос чёрная смородина']},
+  {cat:'liquid', brand:'PODONKI EXTRA HARD', spec:'60 мг · 30 мл', price:'16 BYN', flavors:['Яблоко виноград','Розовый лимонад','Ананас лимон','Арбуз мята','Энергетик с лесными ягодами','Шория','Банан малина','Энергетик киви яблоко','Ананас','Цитрусовый микс','Киви малина виноград','Клубничный мохито']},
+  {cat:'liquid', brand:'РИК И МОРТИ НА ЗАМЕРЗОНЕ', spec:'50 мг · 30 мл', price:'16 BYN', flavors:['Дыня персик','Ягодная жвачка','Клюква земляника','Барбарисовый лимонад','Чёрная смородина лимонад','Двойной манго','Гуава ананас','Ягодный пунш','Лимонад виноград вишня','Розовый лимонад']},
+  {cat:'liquid', brand:'TOXIC', spec:'50 мг · 30 мл', price:'15 BYN', flavors:['Зеленое манго','Малина кислая','Сочная дыня','Виноград черника','Сладкая мята']},
+  {cat:'liquid', brand:'FAFF', spec:'50 мг · 30 мл', price:'15 BYN', flavors:['Хвойный лимонад с клюквой','Дыня с киви','Содовая с грушей','Карамельный кофе','Лимонад с арбузом лимоном и ананасом']},
+  {cat:'liquid', brand:'CATSWILL', spec:'50 мг · 30 мл', price:'17 BYN', flavors:['Мятная жвачка','Желатинки манго персик арбуз','Ледяной розовый грейпфрут','Табак арбуз Айс','Табак ментол Айс','Мамба кислое яблоко киви','Лимонад ежевика сироп','Морозные лесные ягоды','Ледяная клубника лимон','Апельсин персик шипучка лёд','Табак яблоко Айс','Табак жвачка Айс']},
+  {cat:'liquid', brand:'ELFLIQ', spec:'50 мг · 30 мл', price:'23 BYN', flavors:['Яблоко груша','Кислое яблоко','Розовый лимонад','Розовый грейпфрут','Энергетик','Клубника малина вишня лёд']},
+  {cat:'liquid', brand:'CHAPPMAN', spec:'50 мг · 30 мл', price:'16 BYN', flavors:['Ванильный табак','Табак с ментолом и ягодами','Яблочный табак','Вишневый табак','Цитрусовый табак','Мятный табак']},
+  {cat:'liquid', brand:'N-SHOT', spec:'45 мг · 30 мл', price:'20 BYN', flavors:['Черничный лимонад','Клубнично арбузная жвачка','Ананас с красным апельсином','Лимонад манго','Мятная черника','Клубника ананас кокос','Малиновый лимонад','Зеленое яблоко виноград малина','Кислая клюква с зеленым яблоком','Три ягоды']},
+  {cat:'liquid', brand:'LOST MARY', spec:'45 мг · 30 мл', price:'23 BYN', flavors:['Клюквенный лимонад','Яблоко киви','Яблочный лимонад','Лимон апельсин','Кислое яблоко']},
+  {cat:'liquid', brand:'DUALL', spec:'45 мг · 30 мл', price:'16 BYN', flavors:['Садовые ягоды','Ледяная малина','Морозный спрайт','Малиновый йогурт','Ледяной арбуз с дыней','Кислые дикие ягоды','Ледяная клубника с личи','Яблоко виноград','Энергетик виноград']},
+  {cat:'liquid', brand:'PODONKI PODGON', spec:'45 мг · 30 мл', price:'15 BYN', flavors:['Классический бабл гам','Апельсин мята','Лимон мята','Зелёный манго','Сочная дыня','Яблоко вишня','Жвачка черника мята','Ананасовая газировка']},
+  {cat:'liquid', brand:'ELFLIQ ICE KING', spec:'30 мг · 30 мл', price:'23 BYN', flavors:['Банановый торт','Мороженое','Манго персик','Черника']},
+  {cat:'liquid', brand:'PIXEL CLASSIC', spec:'20 мг · 30 мл', price:'16 BYN', flavors:['Сладкий манго','Лимонно вишневый леденец','Кокос малина','Крымский виноград','Розовый пляж','Чёрная смородина','Фанта','Мятная жвачка','Энергетик','Текила']},
+  {cat:'liquid', brand:'PIXEL ICE', spec:'20 мг · 30 мл', price:'16 BYN', flavors:['Ледяное киви','Брусника клюква','Спелая дыня','Виноград смородина','Апельсин клюква','Двойное яблоко','Персиковый лимонад','Манго ананас']},
+  {cat:'liquid', brand:'BJORN СОН ПРИЗРАКА', spec:'20 мг · 30 мл', price:'17 BYN', flavors:['Кислый киви лимон','Лесные ягоды','Ледяная клубника личи','Вишневая кола со льдом','Энергетик','Черника малина вишня','Киви маракуйя гуава','Личи со льдом','Манго со льдом','Черника грейпфрут']},
+  {cat:'liquid', brand:'OGGO ICID · SOUR · MAX · REELS', spec:'20 мг · 30 мл', price:'17 BYN', flavors:['Энергетик с арбузом','Кислые грейпфрут арбуз','Вишневый мармелад','Клюквенная содовая','Сладкий манго','Кислое киви','Клубнично арбузный фреш','Кислый энергетик с малиной','Киви маракуйя гуава','Кислая вишня грейпфрут','Виноградная содовая']},
+  {cat:'liquid', brand:'BJORN JOKER', spec:'20 мг · 30 мл', price:'17 BYN', flavors:['Энергетик','Гуава ананас','Персик со льдом','Вишня клюква','Вишня кола','Персик ананас кокос','Кола со льдом','Манго маракуйя','Апельсин маракуйя']},
+  {cat:'liquid', brand:'ЗЛОЙ', spec:'20 мг · 30 мл', price:'16 BYN', flavors:['Виноград гранат','Зеленое яблоко лайм','Лимонные конфеты','Черника личи','Киви клубника','Грейпфрут клубника','Арбуз малина','Манго маракуйя','Ананасовые мишки маракуйя']},
+  {cat:'liquid', brand:'РИК И МОРТИ НА ЗАМЕРЗОНЕ', spec:'20 мг · 30 мл', price:'16 BYN', flavors:['Спрайт','Персик кактус','Ягодный энергетик','Кислая черника арбуз','Кислая клюква лайм']},
+  {cat:'liquid', brand:'PODONKI BLOOD', spec:'20 мг · 30 мл', price:'15 BYN', flavors:['Сочная малина','Скитлс','Брусничный морс','Классический бабл гам','Клубника ежевика','Чёрный виноград','Тропический микс','Кислые вишневые червячки','Виноград черника']},
 
   /* ---------- СНЮС ---------- */
-  {cat:'snus', brand:'ISTERIKA', spec:'205 мг', price:'12 ₽', badge:'Акция', flavors:['Коктейль клубничный 205 мг','Ледяная мята 205 мг','Кислый скитлс 205 мг','Малина смородина 205 мг','Энергетик киви 205 мг']},
-  {cat:'snus', brand:'ICEBERG', spec:'75 / 100 / 150 мг', price:'15 ₽', flavors:['Black mint 75 мг','Grape 75 мг','Black currant 75 мг','Wild berries 75 мг','Frosty mint 75 мг','Energy 100 мг','Bubble gum 100 мг','Arasaka 100 мг','Hockey limited edition 150 мг','Cranberry tea 150 мг']},
-  {cat:'snus', brand:'GLITCH', spec:'75 / 150 мг', price:'15 ₽', flavors:['Двойная мята 75 мг','Апельсиновая газировка 75 мг','Эвкалиптовая мята 75 мг','Жвачка с мятой 150 мг','Вишневая кола 150 мг','Ледяной арбуз 150 мг','Двойная мята 150 мг']},
-  {cat:'snus', brand:'DRYMOST BLACK TORNADO', spec:'200 мг', price:'15 ₽', flavors:['Merry cherry 200 мг','Grape amnesia 200 мг','Summer vibe 200 мг','Freeze breeze 200 мг','Perry Perry 200 мг']},
-  {cat:'snus', brand:'DRYMOST', spec:'75 / 150 / 200 мг', price:'15 ₽', flavors:['Spearmint 200 мг','Cherry Pepper 200 мг','Babble Gym 200 мг','Forest berries 200 мг','Raspberry lemon rush 200 мг','Fantasy 200 мг','Pineapple jam 150 мг','Mint breeze 150 мг','Banana boom 150 мг','Cola grape 150 мг','Milky Melon juice 75 мг','Citron 75 мг','Peach ice tea 75 мг','Raspberry soda 75 мг','Fruit candy 75 мг','Grape chups 75 мг','Mint 75 мг']},
-  {cat:'snus', brand:'FAFF', spec:'75 / 100 / 150 мг', price:'15 ₽', flavors:['PZDC Кислые мармеладные мишки 150 мг','PZDC Грейпфрут с черникой 150 мг','PZDC Мятная вишня 150 мг','PZDC Пряный мандарин 150 мг','Мармеладные мишки 150 мг','Коктейль текила санрайз 150 мг','Чёрная смородина 100 мг','Энергетик Рэдбул 75 мг','Кола 75 мг','Клубничный чизкейк 75 мг']},
+  {cat:'snus', brand:'ISTERIKA', spec:'205 мг', price:'12 BYN', badge:'Акция', flavors:['Коктейль клубничный 205 мг','Ледяная мята 205 мг','Кислый скитлс 205 мг','Малина смородина 205 мг','Энергетик киви 205 мг']},
+  {cat:'snus', brand:'ICEBERG', spec:'75 / 100 / 150 мг', price:'15 BYN', flavors:['Black mint 75 мг','Grape 75 мг','Black currant 75 мг','Wild berries 75 мг','Frosty mint 75 мг','Energy 100 мг','Bubble gum 100 мг','Arasaka 100 мг','Hockey limited edition 150 мг','Cranberry tea 150 мг']},
+  {cat:'snus', brand:'GLITCH', spec:'75 / 150 мг', price:'15 BYN', flavors:['Двойная мята 75 мг','Апельсиновая газировка 75 мг','Эвкалиптовая мята 75 мг','Жвачка с мятой 150 мг','Вишневая кола 150 мг','Ледяной арбуз 150 мг','Двойная мята 150 мг']},
+  {cat:'snus', brand:'DRYMOST BLACK TORNADO', spec:'200 мг', price:'15 BYN', flavors:['Merry cherry 200 мг','Grape amnesia 200 мг','Summer vibe 200 мг','Freeze breeze 200 мг','Perry Perry 200 мг']},
+  {cat:'snus', brand:'DRYMOST', spec:'75 / 150 / 200 мг', price:'15 BYN', flavors:['Spearmint 200 мг','Cherry Pepper 200 мг','Babble Gym 200 мг','Forest berries 200 мг','Raspberry lemon rush 200 мг','Fantasy 200 мг','Pineapple jam 150 мг','Mint breeze 150 мг','Banana boom 150 мг','Cola grape 150 мг','Milky Melon juice 75 мг','Citron 75 мг','Peach ice tea 75 мг','Raspberry soda 75 мг','Fruit candy 75 мг','Grape chups 75 мг','Mint 75 мг']},
+  {cat:'snus', brand:'FAFF', spec:'75 / 100 / 150 мг', price:'15 BYN', flavors:['PZDC Кислые мармеладные мишки 150 мг','PZDC Грейпфрут с черникой 150 мг','PZDC Мятная вишня 150 мг','PZDC Пряный мандарин 150 мг','Мармеладные мишки 150 мг','Коктейль текила санрайз 150 мг','Чёрная смородина 100 мг','Энергетик Рэдбул 75 мг','Кола 75 мг','Клубничный чизкейк 75 мг']},
 
   /* ---------- ОДНОРАЗКИ ---------- */
-  {cat:'disposable', brand:'PUFFMI', spec:'12000 – 16000 затяжек', price:'25 ₽', flavors:['Apple guava 12к','Зеленое манго 16к','Соленый попкорн 16к','Яблоко вишня 16к','Ледяная медовая дыня 16к','Ягодный пирог 16к','Киви маракуйя гуава 16к','Мятный лимон 16к','Розовые цитрусы 16к']},
-  {cat:'disposable', brand:'RETURNS', spec:'15000 затяжек · 5%', price:'30 ₽', flavors:['Кислое яблоко лёд','Черника лёд','Розовый лимонад','Тропический взрыв']},
-  {cat:'disposable', brand:'VOZOL', spec:'40000 затяжек · 5%', price:'50 ₽', flavors:['Rave Арбуз и голубая малина','Rave Персик Малина Лимонад','Vista Клубника арбуз','Vista Клубничный лёд','Vista Жвачка с дыней','Vista Арбуз жвачка','Vista Манго персик','Vista Манго маракуйя','Vista Виноград лёд','Vista Майами мята']},
-  {cat:'disposable', brand:'ELFBAR', spec:'33000 затяжек', price:'50 ₽', flavors:['Кислый клубника-драгонфрукт','Арбуз лёд','Грушевая сода','Лимон лайм','Гранатовый взрыв','Вишня']},
-  {cat:'disposable', brand:'ELFBAR', spec:'40000 затяжек', price:'50 ₽', flavors:['Арбуз лёд','Киви маракуйя гуава','Мята','Гранатовый взрыв','Виноград лёд','Персик лёд','Лимон лайм']},
-  {cat:'disposable', brand:'ELFBAR BC45000', spec:'45000 затяжек', price:'55 ₽', flavors:['Кислое яблоко киви','Голубика лёд','Лимон лайм','Смородина виноград','Гранат','Красная малина клубника','Ежевика лимонад']},
+  {cat:'disposable', brand:'PUFFMI', spec:'12000 – 16000 затяжек', price:'25 BYN', flavors:['Apple guava 12к','Зеленое манго 16к','Соленый попкорн 16к','Яблоко вишня 16к','Ледяная медовая дыня 16к','Ягодный пирог 16к','Киви маракуйя гуава 16к','Мятный лимон 16к','Розовые цитрусы 16к']},
+  {cat:'disposable', brand:'RETURNS', spec:'15000 затяжек · 5%', price:'30 BYN', flavors:['Кислое яблоко лёд','Черника лёд','Розовый лимонад','Тропический взрыв']},
+  {cat:'disposable', brand:'VOZOL', spec:'40000 затяжек · 5%', price:'50 BYN', flavors:['Rave Арбуз и голубая малина','Rave Персик Малина Лимонад','Vista Клубника арбуз','Vista Клубничный лёд','Vista Жвачка с дыней','Vista Арбуз жвачка','Vista Манго персик','Vista Манго маракуйя','Vista Виноград лёд','Vista Майами мята']},
+  {cat:'disposable', brand:'ELFBAR', spec:'33000 затяжек', price:'50 BYN', flavors:['Кислый клубника-драгонфрукт','Арбуз лёд','Грушевая сода','Лимон лайм','Гранатовый взрыв','Вишня']},
+  {cat:'disposable', brand:'ELFBAR', spec:'40000 затяжек', price:'50 BYN', flavors:['Арбуз лёд','Киви маракуйя гуава','Мята','Гранатовый взрыв','Виноград лёд','Персик лёд','Лимон лайм']},
+  {cat:'disposable', brand:'ELFBAR BC45000', spec:'45000 затяжек', price:'55 BYN', flavors:['Кислое яблоко киви','Голубика лёд','Лимон лайм','Смородина виноград','Гранат','Красная малина клубника','Ежевика лимонад']},
 
   /* ---------- ПОДЫ ---------- */
-  {cat:'pod', sub:'Устройства', brand:'VAPORESSO XROS PRO 2', spec:'Под-система', price:'100 ₽', flavors:['Цвета уточнять у менеджера']},
-  {cat:'pod', sub:'Устройства', brand:'GEEKVAPE AEGIS BOOST 3', spec:'60 W · под-система', price:'125 ₽', flavors:['Цвета уточнять у менеджера']},
-  {cat:'pod', sub:'Устройства', brand:'GEEKVAPE AEGIS HERO 5', spec:'Под-система', price:'120 ₽', flavors:['Цвета уточнять у менеджера']},
-  {cat:'pod', sub:'Устройства', brand:'SMOANT PASITO III', spec:'Под-система', price:'130 ₽', flavors:['Цвета уточнять у менеджера']},
-  {cat:'pod', sub:'Устройства', brand:'VAPORESSO XROS 5 MINI', spec:'Под-система', price:'70 ₽', flavors:['Цвета уточнять у менеджера']},
-  {cat:'pod', sub:'Устройства', brand:'VAPORESSO XROS 5', spec:'Под-система', price:'85 ₽', flavors:['Цвета уточнять у менеджера']},
-  {cat:'pod', sub:'Устройства', brand:'VAPORESSO XROS 6 MINI', spec:'Под-система', price:'75 ₽', flavors:['Цвета уточнять у менеджера']},
-  {cat:'pod', sub:'Устройства', brand:'VAPORESSO XROS 6', spec:'Под-система', price:'95 ₽', flavors:['Цвета уточнять у менеджера']},
-  {cat:'pod', sub:'Устройства', brand:'VOOPOO VMATE I3', spec:'Под-система', price:'75 ₽', flavors:['Цвета уточнять у менеджера']},
-  {cat:'pod', sub:'Устройства', brand:'VOOPOO VMATE PRO 2', spec:'Под-система', price:'95 ₽', flavors:['Цвета уточнять у менеджера']},
+  {cat:'pod', sub:'Устройства', brand:'VAPORESSO XROS PRO 2', spec:'Под-система', price:'100 BYN', flavors:['Цвета уточнять у менеджера']},
+  {cat:'pod', sub:'Устройства', brand:'GEEKVAPE AEGIS BOOST 3', spec:'60 W · под-система', price:'125 BYN', flavors:['Цвета уточнять у менеджера']},
+  {cat:'pod', sub:'Устройства', brand:'GEEKVAPE AEGIS HERO 5', spec:'Под-система', price:'120 BYN', flavors:['Цвета уточнять у менеджера']},
+  {cat:'pod', sub:'Устройства', brand:'SMOANT PASITO III', spec:'Под-система', price:'130 BYN', flavors:['Цвета уточнять у менеджера']},
+  {cat:'pod', sub:'Устройства', brand:'VAPORESSO XROS 5 MINI', spec:'Под-система', price:'70 BYN', flavors:['Цвета уточнять у менеджера']},
+  {cat:'pod', sub:'Устройства', brand:'VAPORESSO XROS 5', spec:'Под-система', price:'85 BYN', flavors:['Цвета уточнять у менеджера']},
+  {cat:'pod', sub:'Устройства', brand:'VAPORESSO XROS 6 MINI', spec:'Под-система', price:'75 BYN', flavors:['Цвета уточнять у менеджера']},
+  {cat:'pod', sub:'Устройства', brand:'VAPORESSO XROS 6', spec:'Под-система', price:'95 BYN', flavors:['Цвета уточнять у менеджера']},
+  {cat:'pod', sub:'Устройства', brand:'VOOPOO VMATE I3', spec:'Под-система', price:'75 BYN', flavors:['Цвета уточнять у менеджера']},
+  {cat:'pod', sub:'Устройства', brand:'VOOPOO VMATE PRO 2', spec:'Под-система', price:'95 BYN', flavors:['Цвета уточнять у менеджера']},
 
-  {cat:'pod', sub:'Расходники', brand:'VAPORESSO XROS 3.0', spec:'3 мл · 0.6 Ω', price:'13 ₽', flavors:['Сменный картридж']},
-  {cat:'pod', sub:'Расходники', brand:'VAPORESSO XROS 3.0', spec:'2 мл · 0.6 Ω', price:'13 ₽', flavors:['Сменный картридж']},
-  {cat:'pod', sub:'Расходники', brand:'VAPORESSO XROS 3.0', spec:'2 мл · 0.8 Ω', price:'13 ₽', flavors:['Сменный картридж']},
-  {cat:'pod', sub:'Расходники', brand:'VAPORESSO XROS 3.0', spec:'3 мл · 0.4 Ω', price:'13 ₽', flavors:['Сменный картридж']},
-  {cat:'pod', sub:'Расходники', brand:'VOOPOO VMATE', spec:'3 мл · 0.7 Ω', price:'13 ₽', flavors:['Сменный картридж']},
-  {cat:'pod', sub:'Расходники', brand:'VOOPOO VMATE (верхняя заливка)', spec:'3 мл · 0.7 Ω', price:'13 ₽', flavors:['Сменный картридж']},
-  {cat:'pod', sub:'Расходники', brand:'LOST VAPE URSA V2', spec:'0.6 Ω', price:'13 ₽', flavors:['Сменный картридж']},
-  {cat:'pod', sub:'Расходники', brand:'GEEKVAPE BOOST / HERO', spec:'0.2 Ω · 50–58 W', price:'13 ₽', flavors:['Испаритель']},
-  {cat:'pod', sub:'Расходники', brand:'GEEKVAPE BOOST / HERO', spec:'0.3 Ω · 38–42 W', price:'13 ₽', flavors:['Испаритель']},
-  {cat:'pod', sub:'Расходники', brand:'GEEKVAPE BOOST+', spec:'0.2 Ω · 60–70 W', price:'13 ₽', flavors:['Испаритель']},
-  {cat:'pod', sub:'Расходники', brand:'SMOANT SANTI / CHARON BABY PLUS / KNIGHT 40', spec:'0.35 Ω · 30–35 W', price:'10 ₽', flavors:['Испаритель']},
-  {cat:'pod', sub:'Расходники', brand:'CHARON BABY', spec:'0.6 Ω', price:'10 ₽', flavors:['Испаритель']},
-  {cat:'pod', sub:'Расходники', brand:'PASITO 2 / KNIGHT 80', spec:'0.3 Ω', price:'13 ₽', flavors:['Испаритель']},
-  {cat:'pod', sub:'Расходники', brand:'GEEKVAPE H45 (HERO 2/3)', spec:'4 мл', price:'25 ₽', flavors:['Картридж']},
-  {cat:'pod', sub:'Расходники', brand:'GEEKVAPE B60 (BOOST 2)', spec:'5 мл', price:'25 ₽', flavors:['Картридж']},
-  {cat:'pod', sub:'Расходники', brand:'ЛЮКС', spec:'0.4 Ω', price:'13 ₽', flavors:['Испаритель']},
-  {cat:'pod', sub:'Расходники', brand:'OXVA XLIM SQ PRO', spec:'0.4 Ω', price:'14 ₽', flavors:['Сменный картридж']},
+  {cat:'pod', sub:'Расходники', brand:'VAPORESSO XROS 3.0', spec:'3 мл · 0.6 Ω', price:'13 BYN', flavors:['Сменный картридж']},
+  {cat:'pod', sub:'Расходники', brand:'VAPORESSO XROS 3.0', spec:'2 мл · 0.6 Ω', price:'13 BYN', flavors:['Сменный картридж']},
+  {cat:'pod', sub:'Расходники', brand:'VAPORESSO XROS 3.0', spec:'2 мл · 0.8 Ω', price:'13 BYN', flavors:['Сменный картридж']},
+  {cat:'pod', sub:'Расходники', brand:'VAPORESSO XROS 3.0', spec:'3 мл · 0.4 Ω', price:'13 BYN', flavors:['Сменный картридж']},
+  {cat:'pod', sub:'Расходники', brand:'VOOPOO VMATE', spec:'3 мл · 0.7 Ω', price:'13 BYN', flavors:['Сменный картридж']},
+  {cat:'pod', sub:'Расходники', brand:'VOOPOO VMATE (верхняя заливка)', spec:'3 мл · 0.7 Ω', price:'13 BYN', flavors:['Сменный картридж']},
+  {cat:'pod', sub:'Расходники', brand:'LOST VAPE URSA V2', spec:'0.6 Ω', price:'13 BYN', flavors:['Сменный картридж']},
+  {cat:'pod', sub:'Расходники', brand:'GEEKVAPE BOOST / HERO', spec:'0.2 Ω · 50–58 W', price:'13 BYN', flavors:['Испаритель']},
+  {cat:'pod', sub:'Расходники', brand:'GEEKVAPE BOOST / HERO', spec:'0.3 Ω · 38–42 W', price:'13 BYN', flavors:['Испаритель']},
+  {cat:'pod', sub:'Расходники', brand:'GEEKVAPE BOOST+', spec:'0.2 Ω · 60–70 W', price:'13 BYN', flavors:['Испаритель']},
+  {cat:'pod', sub:'Расходники', brand:'SMOANT SANTI / CHARON BABY PLUS / KNIGHT 40', spec:'0.35 Ω · 30–35 W', price:'10 BYN', flavors:['Испаритель']},
+  {cat:'pod', sub:'Расходники', brand:'CHARON BABY', spec:'0.6 Ω', price:'10 BYN', flavors:['Испаритель']},
+  {cat:'pod', sub:'Расходники', brand:'PASITO 2 / KNIGHT 80', spec:'0.3 Ω', price:'13 BYN', flavors:['Испаритель']},
+  {cat:'pod', sub:'Расходники', brand:'GEEKVAPE H45 (HERO 2/3)', spec:'4 мл', price:'25 BYN', flavors:['Картридж']},
+  {cat:'pod', sub:'Расходники', brand:'GEEKVAPE B60 (BOOST 2)', spec:'5 мл', price:'25 BYN', flavors:['Картридж']},
+  {cat:'pod', sub:'Расходники', brand:'ЛЮКС', spec:'0.4 Ω', price:'13 BYN', flavors:['Испаритель']},
+  {cat:'pod', sub:'Расходники', brand:'OXVA XLIM SQ PRO', spec:'0.4 Ω', price:'14 BYN', flavors:['Сменный картридж']},
 
   /* ---------- ТАБАК И УГЛИ ---------- */
-  {cat:'tobacco', brand:'DEUS', spec:'100 г · средняя крепость', price:'30 ₽', flavors:['С ароматом малины','С ароматом ягоды с ванилью','С ароматом вишнёвого желе','С ароматом холода','С ароматом апельсина','С ароматом киви','С ароматом арбузного холса','С ароматом черничный йогурт','С ароматом кисло-сладкие конфеты']},
-  {cat:'tobacco', brand:'SEBERO BLACK', spec:'100 г · средняя крепость', price:'33 ₽', flavors:['Кокосовое печенье','Манго-йогурт','Зелёная груша','Малиновый рафаэлло','Фруктовый милкшейк','Мята','Сок мультифрукт','Булочка с корицей','Фейхоа','Малина','Лимончелло']},
-  {cat:'tobacco', brand:'MUSTHAVE UNDERCOAL', spec:'125 г · средняя крепость', price:'36 ₽', flavors:['Марокканский чай','Фрукт марула','Мандарин','Клюква','Кола','Гранат','Вишневый сок','Бузина','Кислая вишня','Шоколад и мята','Ром','Банан, кокос и карамель','Лесные травы и хвоя','Брусника, черешня и малина']},
-  {cat:'tobacco', brand:'BLACK BURN', spec:'30 г · средняя крепость', price:'13 ₽', flavors:['Виноградная газировка','Тропический смузи','Кислый лайм','Кислое яблоко','Фруктовая жвачка','Смузи киви','Ягодный сорбет с грейпфрутом','Ежевичный лимонад']},
-  {cat:'tobacco', brand:'DARKSIDE', spec:'30 / 100 г · сильная крепость', price:'от 15 ₽', flavors:['Виноград','Чёрная смородина','Белый виноград','Лесные ягоды сливки','Ананас','Вишнёвые леденцы','Апельсиновый сок','Киви','Арбуз, дыня, персик','Ментол']},
-  {cat:'tobacco', brand:'УГОЛЬ КОКОСОВЫЙ', spec:'1 кг · 72 шт', price:'25 ₽', flavors:['Кокосовый уголь для кальяна']}
+  {cat:'tobacco', brand:'DEUS', spec:'100 г · средняя крепость', price:'30 BYN', flavors:['С ароматом малины','С ароматом ягоды с ванилью','С ароматом вишнёвого желе','С ароматом холода','С ароматом апельсина','С ароматом киви','С ароматом арбузного холса','С ароматом черничный йогурт','С ароматом кисло-сладкие конфеты']},
+  {cat:'tobacco', brand:'SEBERO BLACK', spec:'100 г · средняя крепость', price:'33 BYN', flavors:['Кокосовое печенье','Манго-йогурт','Зелёная груша','Малиновый рафаэлло','Фруктовый милкшейк','Мята','Сок мультифрукт','Булочка с корицей','Фейхоа','Малина','Лимончелло']},
+  {cat:'tobacco', brand:'MUSTHAVE UNDERCOAL', spec:'125 г · средняя крепость', price:'36 BYN', flavors:['Марокканский чай','Фрукт марула','Мандарин','Клюква','Кола','Гранат','Вишневый сок','Бузина','Кислая вишня','Шоколад и мята','Ром','Банан, кокос и карамель','Лесные травы и хвоя','Брусника, черешня и малина']},
+  {cat:'tobacco', brand:'BLACK BURN', spec:'30 г · средняя крепость', price:'13 BYN', flavors:['Виноградная газировка','Тропический смузи','Кислый лайм','Кислое яблоко','Фруктовая жвачка','Смузи киви','Ягодный сорбет с грейпфрутом','Ежевичный лимонад']},
+  {cat:'tobacco', brand:'DARKSIDE', spec:'30 / 100 г · сильная крепость', price:'от 15 BYN', flavors:['Виноград','Чёрная смородина','Белый виноград','Лесные ягоды сливки','Ананас','Вишнёвые леденцы','Апельсиновый сок','Киви','Арбуз, дыня, персик','Ментол']},
+  {cat:'tobacco', brand:'УГОЛЬ КОКОСОВЫЙ', spec:'1 кг · 72 шт', price:'25 BYN', flavors:['Кокосовый уголь для кальяна']}
 ];
 
 /* числовая цена */
@@ -505,12 +504,11 @@ function toast(msg){
 
 /* ============ STATE ============ */
 const state = { cat:'all', q:'' };
-const cart = new Map();  /* key: brand|spec|flavor -> {brand,spec,flavor,price,qty,cat} */
+const cart = new Map();
 let sheetOpen = false;
 
 /* ============ RENDER ============ */
 function cardHTML(d, idx){
-  const hasCart = [...cart.keys()].some(k => k.startsWith(d.brand + '|' + (d.spec || '') + '|'));
   const flavorsHTML = d.flavors.map(f => {
     const key = d.brand + '|' + (d.spec || '') + '|' + f;
     const it = cart.get(key);
@@ -644,13 +642,13 @@ function syncCart(){
   const n = cartCount();
   const total = cartTotal();
   $('cartCount').textContent = n;
-  $('cartSum').textContent = total + ' ₽';
+  $('cartSum').textContent = total + ' BYN';
   $('cartPill').classList.toggle('show', n > 0);
 
   if (tg){
     try{
       if (n > 0 && !sheetOpen){
-        tg.MainButton.setText(`Оформить · ${total} ₽`);
+        tg.MainButton.setText(`Оформить · ${total} BYN`);
         tg.MainButton.show();
       } else {
         tg.MainButton.hide();
@@ -664,7 +662,7 @@ function renderSheet(){
   const body = $('sheetBody');
   if (!cart.size){
     body.innerHTML = `<div class="cart-empty"><span>🛒</span>Корзина пуста</div>`;
-    $('sheetTotal').textContent = '0 ₽';
+    $('sheetTotal').textContent = '0 BYN';
     return;
   }
   let html = '';
@@ -674,7 +672,7 @@ function renderSheet(){
         <div class="cl-main">
           <div class="cl-title">${esc(it.brand)}</div>
           <div class="cl-flavor">${esc(it.flavor)}</div>
-          <div class="cl-price">${esc(it.spec)} · ${it.price} ₽ × ${it.qty} = ${it.price * it.qty} ₽</div>
+          <div class="cl-price">${esc(it.spec)} · ${it.price} BYN × ${it.qty} = ${it.price * it.qty} BYN</div>
         </div>
         <div class="qty">
           <button data-minus="${esc(key)}">−</button>
@@ -684,7 +682,7 @@ function renderSheet(){
       </div>`;
   });
   body.innerHTML = html;
-  $('sheetTotal').textContent = cartTotal() + ' ₽';
+  $('sheetTotal').textContent = cartTotal() + ' BYN';
 }
 
 /* ============ SHEET ============ */
@@ -712,7 +710,7 @@ function closeSheet(){
   }
 }
 
-/* ============ ORDER (sendData) ============ */
+/* ============ ORDER ============ */
 function sendOrder(){
   if (!cart.size) return;
   const items = [];
@@ -732,6 +730,7 @@ function sendOrder(){
     shop: 'Попыхтим',
     items,
     total,
+    currency: 'BYN',
     ts: new Date().toISOString()
   };
 
@@ -744,9 +743,8 @@ function sendOrder(){
     } catch(e){}
   }
 
-  /* fallback (браузер / без бота) */
   console.log('ORDER:', payload);
-  toast('Заказ сформирован (demo). Итого: ' + total + ' ₽');
+  toast('Заказ сформирован (demo). Итого: ' + total + ' BYN');
 }
 
 /* ============ EVENTS ============ */
@@ -769,7 +767,6 @@ search.addEventListener('input', e => {
 });
 
 app.addEventListener('click', e => {
-  /* вкус: тап = +1 в корзину */
   const fl = e.target.closest('.flavor');
   if (fl){
     const idx = parseInt(fl.dataset.idx, 10);
@@ -778,7 +775,6 @@ app.addEventListener('click', e => {
     toast(`+1 · ${DATA[idx].brand} — ${flavor}`);
     return;
   }
-  /* раскрыть вкусы */
   const more = e.target.closest('.more');
   if (more){
     const card = more.closest('.card');
@@ -789,7 +785,6 @@ app.addEventListener('click', e => {
   }
 });
 
-/* cart */
 $('cartPill').addEventListener('click', openSheet);
 $('backdrop').addEventListener('click', closeSheet);
 $('closeSheet').addEventListener('click', closeSheet);
@@ -815,7 +810,6 @@ $('sheetBody').addEventListener('click', e => {
   if (minus){ removeFlavor(minus.dataset.minus); }
 });
 
-/* MainButton */
 if (tg){
   try{
     tg.MainButton.onClick(() => {
@@ -844,3 +838,4 @@ syncCart();
 </script>
 </body>
 </html>
+```
